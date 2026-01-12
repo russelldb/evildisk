@@ -1,0 +1,49 @@
+[package]
+name = "evildisk"
+version = "0.1.0"
+edition = "2021"
+description = "Create hostile/realistic bad disk mountpoints for testing"
+license = "MIT OR Apache-2.0"
+readme = "README.md"
+keywords = ["testing", "filesystem", "device-mapper", "fault-injection"]
+categories = ["development-tools::testing", "filesystem"]
+repository = "https://github.com/russelldb/evildisk"
+homepage = "https://github.com/russelldb/evildisk"
+documentation = "https://docs.rs/evildisk"
+authors = ["Russell Brown"]
+exclude = [".github/"]
+rust-version = "1.70"
+
+[dependencies]
+thiserror = "1"
+tempfile = "3"
+rand = "0.8"
+log = "0.4"
+nix = { version = "0.29", features = ["fs", "mount", "user"] }
+
+[dev-dependencies]
+anyhow = "1"
+env_logger = "0.11"
+
+[features]
+default = []
+cli = ["dep:clap", "dep:ctrlc", "dep:env_logger"]
+privileged-tests = []
+
+[dependencies.clap]
+version = "4"
+features = ["derive"]
+optional = true
+
+[dependencies.ctrlc]
+version = "3"
+optional = true
+
+[dependencies.env_logger]
+version = "0.11"
+optional = true
+
+[[bin]]
+name = "evildisk"
+path = "src/bin/evildisk.rs"
+required-features = ["cli"]
